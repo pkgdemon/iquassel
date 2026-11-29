@@ -55,20 +55,24 @@ typedef NS_ENUM(NSInteger, QSState) {
 };
 
 // GSTLSSession drives TLS through these; the transport pointer is our fd.
+/* GnuTLS's transport is the socket's descriptor, wrapped in an NSNumber:
+   GSTLSSession takes it as an object (and logs it as one), so it can't be
+   the bare descriptor cast to a pointer. */
 static ssize_t qs_push(gnutls_transport_ptr_t h, const void *buf, size_t len)
 {
-    return send((int)(intptr_t)h, buf, len, MSG_NOSIGNAL);
+    return send([(__bridge NSNumber *)h intValue], buf, len, MSG_NOSIGNAL);
 }
 
 static ssize_t qs_pull(gnutls_transport_ptr_t h, void *buf, size_t len)
 {
-    return recv((int)(intptr_t)h, buf, len, 0);
+    return recv([(__bridge NSNumber *)h intValue], buf, len, 0);
 }
 
 
 @implementation QuasselSocket
 {
     int             _fd;
+    NSNumber       *_transport;   // _fd, for GSTLSSession; it doesn't retain it
     QSState         _state;
 
     NSMutableData  *_writeQueue;
@@ -247,9 +251,10 @@ static ssize_t qs_pull(gnutls_transport_ptr_t h, void *buf, size_t len)
         [opts setObject:_host forKey:GSTLSServerName];
     }
 
+    _transport = @(_fd);
     _tls = [GSTLSSession sessionWithOptions:opts
                                   direction:YES            // outgoing / client
-                                  transport:(void *)(intptr_t)_fd
+                                  transport:_transport
                                        push:qs_push
                                        pull:qs_pull];
     if (_tls == nil) {
