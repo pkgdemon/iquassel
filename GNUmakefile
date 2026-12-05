@@ -35,9 +35,9 @@ Quassel_PRINCIPAL_CLASS = NSApplication
 # The engine and the UI use ARC, blocks and Objective-C literals.
 ADDITIONAL_OBJCFLAGS += -fobjc-arc -fblocks -Wno-format -Wno-deprecated-declarations
 ADDITIONAL_INCLUDE_DIRS += -Ignustep/Shims -Ignustep/Core -Ignustep/UI -I$(ENGINE)
-# libdispatch and the blocks runtime: on NextBSD their link-time names are
-# in /Developer/Link.
-ADDITIONAL_LIB_DIRS += -L/Developer/Link
-ADDITIONAL_GUI_LIBS += -lgnustep-corebase -lgnutls -lz -ldispatch -lBlocksRuntime
+# libdispatch and the blocks runtime: NextBSD ships them as
+# /usr/lib/system/libsystem_dispatch and libsystem_blocks.
+ADDITIONAL_LIB_DIRS += -L/usr/lib/system
+ADDITIONAL_GUI_LIBS += -lgnustep-corebase -lgnutls -lz -lsystem_dispatch -lsystem_blocks
 
 include $(GNUSTEP_MAKEFILES)/application.make

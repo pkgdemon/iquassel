@@ -21,8 +21,8 @@ CFLAGS="-I$GNU/Shims -I$GNU/Core -I$GNU/UI -I$SRC \
   -fconstant-string-class=NSConstantString \
   -DGNUSTEP -g -O0 -Wno-format -Wno-deprecated-declarations"
 
-LDFLAGS="-L/System/Library/Libraries \
-  -lgnustep-gui -lgnustep-base -lobjc -lBlocksRuntime -ldispatch \
+LDFLAGS="-L/System/Library/Libraries -L/usr/lib/system \
+  -lgnustep-gui -lgnustep-base -lobjc -lsystem_blocks -lsystem_dispatch \
   -lz -lgnutls -lgnustep-corebase -lm"
 
 ENGINE="QuasselCoreConnection QVariant QBoolean SignedId Message BufferInfo \
