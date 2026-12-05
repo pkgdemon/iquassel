@@ -20,8 +20,8 @@ CFLAGS="-I$GNU/Shims -I$GNU/Core -I$SRC \
   -fconstant-string-class=NSConstantString \
   -DGNUSTEP -g -O0 -Wno-format"
 
-LDFLAGS="-L/System/Library/Libraries \
-  -lgnustep-base -lobjc -lBlocksRuntime -ldispatch -lz -lgnutls -lgnustep-corebase"
+LDFLAGS="-L/System/Library/Libraries -L/usr/lib/system \
+  -lgnustep-base -lobjc -lsystem_blocks -lsystem_dispatch -lz -lgnutls -lgnustep-corebase"
 
 # Kept, unmodified iQuassel protocol/model sources.
 ENGINE="QuasselCoreConnection QVariant QBoolean SignedId Message BufferInfo \
